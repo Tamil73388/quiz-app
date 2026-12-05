@@ -1,0 +1,407 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap");
+
+:root {
+  --night: #12012b;
+  --dusk: #2a0a52;
+  --magenta: #ff2e97;
+  --orange: #ff9a3c;
+  --yellow: #ffe45e;
+  --cyan: #2df5ff;
+  --mint: #3dffa2;
+  --alert: #ff4d4d;
+  --text: #f3e9ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--night);
+  color: var(--text);
+  font-family: "Share Tech Mono", ui-monospace, monospace;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* ---------- Stage: sky, sun, grid floor ---------- */
+.stage {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--night) 0%,
+    var(--dusk) 55%,
+    #6a1b7a 100%
+  );
+}
+
+.sun {
+  position: absolute;
+  bottom: 30%;
+  left: 50%;
+  width: min(520px, 90vw);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    var(--yellow) 0%,
+    var(--orange) 45%,
+    var(--magenta) 100%
+  );
+  box-shadow: 0 0 80px rgba(255, 46, 151, 0.55);
+  /* horizontal slits cut into the lower half of the sun */
+  -webkit-mask-image: repeating-linear-gradient(
+    180deg,
+    #000 0 62%,
+    transparent 62% 64%,
+    #000 64% 70%,
+    transparent 70% 73%,
+    #000 73% 79%,
+    transparent 79% 83%,
+    #000 83% 89%,
+    transparent 89% 94%,
+    #000 94% 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0 60%,
+    transparent 60% 63%,
+    #000 63% 69%,
+    transparent 69% 73%,
+    #000 73% 79%,
+    transparent 79% 84%,
+    #000 84% 90%,
+    transparent 90% 96%,
+    #000 96% 100%
+  );
+}
+
+.grid-floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 30%;
+  background-color: #1a0338;
+  background-image:
+    linear-gradient(var(--magenta) 2px, transparent 2px),
+    linear-gradient(90deg, var(--magenta) 2px, transparent 2px);
+  background-size: 60px 40px;
+  transform: perspective(300px) rotateX(62deg);
+  transform-origin: top center;
+  box-shadow: 0 -2px 30px var(--magenta);
+  opacity: 0.8;
+}
+
+/* ---------- Console (quiz card) ---------- */
+.console {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 680px;
+  padding: 24px;
+  background: rgba(18, 1, 43, 0.88);
+  border: 3px solid var(--cyan);
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 4px var(--night),
+    0 0 0 6px var(--magenta),
+    0 0 40px rgba(45, 245, 255, 0.35);
+}
+
+.console-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.logo {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  letter-spacing: 0.08em;
+  background: linear-gradient(
+    180deg,
+    #fff 0%,
+    var(--cyan) 48%,
+    var(--magenta) 52%,
+    var(--yellow) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 8px rgba(45, 245, 255, 0.6));
+}
+
+.score {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--yellow);
+  border: 2px solid var(--yellow);
+  border-radius: 6px;
+  padding: 4px 10px;
+  text-shadow: 0 0 8px var(--yellow);
+}
+
+/* ---------- Meta + timer ---------- */
+.meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--cyan);
+  margin-bottom: 6px;
+}
+
+.time {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 700;
+}
+
+.time.urgent {
+  color: var(--alert);
+  text-shadow: 0 0 10px var(--alert);
+  animation: blink 0.8s steps(2) infinite;
+}
+
+.timer-track {
+  height: 10px;
+  background: #2b0f4f;
+  border: 2px solid var(--cyan);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.timer-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--magenta),
+    var(--orange),
+    var(--yellow)
+  );
+  box-shadow: 0 0 12px var(--orange);
+  transition: width 1s linear;
+}
+
+/* ---------- Question ---------- */
+.question-box {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  margin-bottom: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 46, 151, 0.18),
+    rgba(45, 245, 255, 0.12)
+  );
+  border-left: 5px solid var(--magenta);
+  border-radius: 10px;
+}
+
+.question-img {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  padding: 6px;
+  background: #0b0120;
+  border: 2px solid var(--yellow);
+  border-radius: 10px;
+  box-shadow: 0 0 14px rgba(255, 228, 94, 0.45);
+}
+
+.question {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 500;
+  font-size: clamp(1rem, 3.2vw, 1.25rem);
+  line-height: 1.4;
+  color: yellow;
+}
+
+/* ---------- Options ---------- */
+.options {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.option {
+  width: 100%;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--text);
+  text-align: left;
+  background: #1c0742;
+  border: 2px solid var(--cyan);
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s,
+    background 0.12s,
+    border-color 0.12s;
+}
+
+.option:hover:not(:disabled) {
+  background: #35106b;
+  border-color: var(--magenta);
+  box-shadow: 0 0 18px var(--magenta);
+  transform: translateY(-2px);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option.correct {
+  background: rgba(61, 255, 162, 0.16);
+  border-color: var(--mint);
+  box-shadow: 0 0 18px var(--mint);
+  color: var(--mint);
+}
+
+.option.wrong {
+  background: rgba(255, 77, 77, 0.16);
+  border-color: var(--alert);
+  box-shadow: 0 0 18px var(--alert);
+  color: var(--alert);
+}
+
+.option.dim {
+  opacity: 0.4;
+}
+
+/* ---------- Footer + buttons ---------- */
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.feedback {
+  color: var(--yellow);
+}
+
+.btn {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  padding: 12px 26px;
+  color: #12012b;
+  background: linear-gradient(180deg, var(--yellow), var(--orange));
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow:
+    0 4px 0 #b04a00,
+    0 0 20px rgba(255, 154, 60, 0.6);
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #b04a00,
+    0 0 12px rgba(255, 154, 60, 0.6);
+}
+
+/* ---------- Result ---------- */
+.result {
+  text-align: center;
+  padding: 12px 0 6px;
+}
+
+.result h2 {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 700;
+  color: var(--cyan);
+  text-shadow: 0 0 12px var(--cyan);
+}
+
+.big-score {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  font-size: clamp(3.5rem, 14vw, 6rem);
+  line-height: 1.1;
+  margin: 12px 0;
+  color: var(--magenta);
+  text-shadow:
+    0 0 20px var(--magenta),
+    4px 4px 0 var(--cyan);
+}
+
+.big-score span {
+  font-size: 0.4em;
+  color: var(--yellow);
+  text-shadow: none;
+}
+
+.verdict {
+  margin-bottom: 24px;
+}
+
+/* ---------- Accessibility + responsive ---------- */
+button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (max-width: 560px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+  .question-box {
+    flex-direction: column;
+    text-align: center;
+  }
+  .console {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .time.urgent {
+    animation: none;
+  }
+  .timer-fill,
+  .option,
+  .btn {
+    transition: none;
+  }
+}
